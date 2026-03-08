@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clicker Game</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background: #f0f0f0;
+            margin: 0;
+            padding: 0;
+        }
+        h1 {
+            margin-top: 50px;
+        }
+        #score {
+            font-size: 2em;
+            margin: 20px 0;
+        }
+        button {
+            font-size: 1.5em;
+            padding: 10px 20px;
+            cursor: pointer;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            transition: background 0.2s;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        #upgrade {
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Simple Clicker Game</h1>
+    <div id="score">Score: 0</div>
+    <button id="clickBtn">Click Me!</button>
+    <div id="upgrade">
+        <button id="upgradeBtn">Upgrade Click (+1 point per click) - Cost: 10</button>
+    </div>
+
+    <script>
+        let score = 0;
+        let pointsPerClick = 1;
+        let upgradeCost = 10;
+
+        const scoreDisplay = document.getElementById("score");
+        const clickBtn = document.getElementById("clickBtn");
+        const upgradeBtn = document.getElementById("upgradeBtn");
+
+        clickBtn.addEventListener("click", () => {
+            score += pointsPerClick;
+            scoreDisplay.textContent = "Score: " + score;
+        });
+
+        upgradeBtn.addEventListener("click", () => {
+            if(score >= upgradeCost) {
+                score -= upgradeCost;
+                pointsPerClick += 1;
+                upgradeCost = Math.floor(upgradeCost * 2); // Increase cost
+                scoreDisplay.textContent = "Score: " + score;
+                upgradeBtn.textContent = `Upgrade Click (+1 point per click) - Cost: ${upgradeCost}`;
+            } else {
+                alert("Not enough points!");
+            }
+        });
+    </script>
+</body>
+</html>
